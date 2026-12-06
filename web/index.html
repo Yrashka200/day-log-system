@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📓 Day Log — Web</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>📓 Day Log</h1>
+    <div class="controls">
+      <button id="prevDay" title="Previous day">←</button>
+      <input type="date" id="dayPicker" />
+      <button id="nextDay" title="Next day">→</button>
+      <button id="todayBtn" class="ghost">Today</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>😊 Mood</h2>
+      <div id="moodRow" class="mood-row"></div>
+    </section>
+
+    <section class="card">
+      <h2>✅ What I Did</h2>
+      <form id="entryForm" class="add-form">
+        <input type="text" id="entryText" placeholder="What did you do?" required />
+        <input type="text" id="entryTags" placeholder="tags (space or comma)" />
+        <select id="entryPriority">
+          <option value="low">🟢 low</option>
+          <option value="medium" selected>🟡 medium</option>
+          <option value="high">🔴 high</option>
+        </select>
+        <input type="number" id="entryTime" placeholder="min" min="0" style="width:70px" />
+        <button type="submit">Add</button>
+      </form>
+      <ul id="entriesList" class="item-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>🔁 Habits</h2>
+      <form id="habitForm" class="add-form">
+        <input type="text" id="habitName" placeholder="Habit name" required />
+        <button type="submit">Toggle</button>
+      </form>
+      <ul id="habitsList" class="item-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>📝 Notes</h2>
+      <form id="noteForm" class="add-form">
+        <input type="text" id="noteText" placeholder="Note for today" required />
+        <button type="submit">Add</button>
+      </form>
+      <ul id="notesList" class="item-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>🎯 Plans for Tomorrow</h2>
+      <form id="planForm" class="add-form">
+        <input type="text" id="planText" placeholder="Plan" required />
+        <input type="text" id="planTags" placeholder="tags" />
+        <select id="planPriority">
+          <option value="low">🟢 low</option>
+          <option value="medium" selected>🟡 medium</option>
+          <option value="high">🔴 high</option>
+        </select>
+        <button type="submit">Add</button>
+      </form>
+      <ul id="plansList" class="item-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>📈 Last 7 days</h2>
+      <div id="weeklyChart" class="chart"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
+
